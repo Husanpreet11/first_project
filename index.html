@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Shop</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #20232a;
+      --primary: #0077cc;
+      --muted: #6b7280;
+      --border: #e2e8f0;
+      font-size: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-size: 1.2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .hero {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      line-height: 1.05;
+    }
+
+    .hero-text p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 36rem;
+    }
+
+    .hero-actions {
+      margin-top: 1.75rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .button,
+    .button-secondary {
+      border: none;
+      border-radius: 999px;
+      padding: 0.95rem 1.75rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .button {
+      background: var(--primary);
+      color: white;
+    }
+
+    .button-secondary {
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    .button:hover,
+    .button-secondary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, #eef7ff 0%, #ffffff 100%);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 2rem;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.05);
+    }
+
+    .hero-card h2 {
+      margin-top: 0;
+      font-size: 1.4rem;
+    }
+
+    .hero-card ul {
+      padding-left: 1.2rem;
+      margin: 1rem 0 0;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .products {
+      max-width: 1200px;
+      margin: 0 auto 3rem;
+      padding: 0 2rem;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-image {
+      min-height: 190px;
+      background: linear-gradient(135deg, #c7d9ff 0%, #eef5ff 100%);
+      display: grid;
+      place-items: center;
+      color: #1d4ed8;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .product-content {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-content h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1.15rem;
+    }
+
+    .product-content p {
+      margin: 0 0 1.2rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .small-button {
+      background: #eef2ff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.8rem 1rem;
+      cursor: pointer;
+      color: #3730a3;
+    }
+
+    footer {
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: center;
+        text-align: center;
+      }
+      .hero {
+        padding: 0 1rem;
+      }
+      .products {
+        padding: 0 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Simple Shop</div>
+    <nav class="nav-links">
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <h1>Shop everyday essentials in one place.</h1>
+          <p>Discover curated products, fast checkout, and easy browsing for your home, office, and lifestyle needs.</p>
+          <div class="hero-actions">
+            <button class="button">Start Shopping</button>
+            <button class="button-secondary">Browse Collections</button>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h2>Featured Benefits</h2>
+          <ul>
+            <li>Free shipping on orders over $50</li>
+            <li>Secure checkout with instant confirmation</li>
+            <li>Handpicked products for every budget</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="products" id="products">
+      <div class="section-title">
+        <h2>Popular Picks</h2>
+        <span>Updated daily</span>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-image">Bag</div>
+          <div class="product-content">
+            <h3>Everyday Tote</h3>
+            <p>Lightweight, durable tote with room for laptop, groceries, and daily essentials.</p>
+            <div class="product-footer">
+              <span class="price">$34</span>
+              <button class="small-button">Add to cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">Cup</div>
+          <div class="product-content">
+            <h3>Travel Mug</h3>
+            <p>Insulated stainless steel mug for hot drinks on the go.</p>
+            <div class="product-footer">
+              <span class="price">$18</span>
+              <button class="small-button">Add to cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">Lamp</div>
+          <div class="product-content">
+            <h3>Desk Lamp</h3>
+            <p>Adjustable LED desk lamp with soft touch controls and warm light modes.</p>
+            <div class="product-footer">
+              <span class="price">$42</span>
+              <button class="small-button">Add to cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">Shoes</div>
+          <div class="product-content">
+            <h3>Comfy Sneakers</h3>
+            <p>Everyday sneakers built for comfort, walkable cushioning, and modern style.</p>
+            <div class="product-footer">
+              <span class="price">$58</span>
+              <button class="small-button">Add to cart</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="hero" id="about">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <h2>About Simple Shop</h2>
+          <p>We bring easy shopping to your fingertips with a minimal catalog, clear pricing, and quick delivery options. Our goal is to help you find what you need without the clutter.</p>
+        </div>
+        <div class="hero-card">
+          <h2>Fast Delivery</h2>
+          <p>Enjoy reliable shipping and friendly customer care whenever you shop with us.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <p>Questions? Email us at support@simpleshop.example or follow us on social media.</p>
+    <p>&copy; 2026 Simple Shop. All rights reserved.</p>
+  </footer>
+</body>
+</html>
